@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>20260111時計</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>シンプル時計</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: transparent;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .clock {
+      width: 200px;
+      height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #5e89e6 0%, #c0a2fa 50%, #edaefc 100%); /* ←背景色 */
+      border-radius: 50%;
+    }
+    .time {
+      font-family: 'SF Mono', Consolas, Monaco, monospace;
+      font-size: 40px;
+      font-weight: 600;
+      color: #fff; /* ←文字色 */
+      letter-spacing: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.5);
+      margin: 8px 0;
+    }
+    .date {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.9); /* ←文字色 */
+      transition: color 0.3s ease;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+  <div class="clock">
+    <div class="time" id="time">00:00</div>
+    <div class="divider"></div>
+    <div class="date" id="date"></div>
+  </div>
+  <script>
+    function updateClock() {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('time').textContent = `${hours}:${minutes}`;
+      const options = { weekday: 'short', month: 'short', day: 'numeric' };
+      document.getElementById('date').textContent = now.toLocaleDateString('en-US', options);
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
